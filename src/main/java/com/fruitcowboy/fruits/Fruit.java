@@ -6,10 +6,18 @@ import processing.core.PApplet;
 import processing.core.PImage;
 
 public abstract class Fruit {
-   float x, y, vx, vy, gravity;
-   int radius;
-   PImage img;
+   private float x, y, vx, vy, gravity;
 
+   private int radius;
+   private PImage img;
+
+   public float getX(){
+      return this.x;
+   }
+   
+   public float getY() {
+      return y;
+   }
    public Fruit(float x, float y, float vx, float vy, float gravity, String image_path, int radius){
       this.x = x;
       this.y = y;

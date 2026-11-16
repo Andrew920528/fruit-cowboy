@@ -43,6 +43,13 @@ public class Main extends PApplet {
     @Override
     public void mousePressed() {
         // gameManager.handleClick(mouseX, mouseY);
+        System.out.printf("(%d,%d)\n", mouseX, mouseY);
+
+        double first = Math.pow(f1.getX() - mouseX, 2);
+        double second = Math.pow(f1.getY() - mouseY, 2);
+        double added = first + second;
+        double d = Math.sqrt(added);
+
     }
 
     public static void main(String[] args) {
