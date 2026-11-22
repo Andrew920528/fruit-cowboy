@@ -9,6 +9,8 @@ public abstract class Fruit {
    private float x, y, vx, vy, gravity;
    private PImage img;
    private int hitbox;
+   private boolean isdead;
+
 
    public Fruit(float x, float y, float vx, float vy, float gravity, int hitbox, String imagepath) {
       this.x = x;
@@ -18,6 +20,27 @@ public abstract class Fruit {
       this.gravity = gravity;
       this.hitbox = hitbox;
       this.img = Util.circleCrop(imagepath, this.hitbox);
+      this.isdead = false;
+   }
+
+   public float getX(){
+      return this.x;
+   }
+
+   public float getY(){
+      return this.y;
+   }
+
+   public int getHitbox(){
+      return hitbox;
+   }
+
+   public void setIsdead(boolean isdead) {
+      this.isdead = isdead;
+   }
+
+   public boolean isdead() {
+      return isdead;
    }
 
    public void move(PApplet p) {
