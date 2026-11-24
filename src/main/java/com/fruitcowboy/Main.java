@@ -24,13 +24,14 @@ public class Main extends PApplet {
         vy = 15;
         // gameManager = new GameManager();
         // gameManager.setup(this);
-        f1 = new NormalFruit(200, 300, 3, 15, 0.5f, "data/fruits/kiwi.png", 45);
+        f1 = new NormalFruit(200, 300, 0, 0, 0f, "data/fruits/kiwi.png", 45);
         f2 = new NormalFruit(600, 400, -4, 25, 0.9f, "data/fruits/coconut.png", 51);
         f3 = new NormalFruit(100, 200, 2, 5, 0.3f, "data/fruits/GreenApple.png", 45);
     }
 
     @Override
     public void draw() {
+        imageMode(CENTER);
         background(100,0,0);
         // background(30);
         // gameManager.update();
@@ -49,6 +50,12 @@ public class Main extends PApplet {
         double second = Math.pow(f1.getY() - mouseY, 2);
         double added = first + second;
         double d = Math.sqrt(added);
+
+        if (f1.getRadius() >= d){
+            System.out.println("Clicked inside");
+        } else{
+            System.out.println("Clicked outside");
+        }
 
     }
 

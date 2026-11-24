@@ -18,6 +18,11 @@ public abstract class Fruit {
    public float getY() {
       return y;
    }
+
+   public float getRadius(){
+      return radius;
+   }
+
    public Fruit(float x, float y, float vx, float vy, float gravity, String image_path, int radius){
       this.x = x;
       this.y = y;
