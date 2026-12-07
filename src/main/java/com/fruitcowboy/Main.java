@@ -29,6 +29,8 @@ public class Main extends PApplet {
         f3 = new NormalFruit(100, 200, 2, 5, 0.3f, "data/fruits/GreenApple.png", 45);
     }
 
+    private boolean isclicked = false;
+
     @Override
     public void draw() {
         imageMode(CENTER);
@@ -36,7 +38,15 @@ public class Main extends PApplet {
         // background(30);
         // gameManager.update();
         // gameManager.draw(this);
-        f1.move(this);
+
+        //as long as i don't click inside f1 should be drawn
+        //If you do click inside it should disappear
+        //create a variable to do so
+
+        if (isclicked == false){
+            f1.move(this);
+        }
+
         f2.move(this);
         f3.move(this);
     }
@@ -53,6 +63,7 @@ public class Main extends PApplet {
 
         if (f1.getRadius() >= d){
             System.out.println("Clicked inside");
+            isclicked = true;
         } else{
             System.out.println("Clicked outside");
         }
