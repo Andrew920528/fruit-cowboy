@@ -7,3 +7,4 @@ public class NormalFruit extends Fruit {
    }
 
 }
+
