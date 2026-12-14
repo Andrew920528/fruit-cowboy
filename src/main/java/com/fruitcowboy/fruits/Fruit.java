@@ -8,9 +8,18 @@ import processing.core.PImage;
 public abstract class Fruit {
    private float x, y, vx, vy, gravity;
 
+   private boolean isDead;
    private int radius;
    private PImage img;
 
+   public void setIsDead(boolean isdead){
+      this.isDead = isdead;
+   }
+
+   public boolean getIsDead(){
+      return this.isDead;
+   }
+   
    public float getX(){
       return this.x;
    }
@@ -31,8 +40,9 @@ public abstract class Fruit {
       this.gravity = gravity;
       this.img = Util.circleCrop(image_path, radius);
       this.radius = radius;
-   
+      this.isDead = false;
    }
+   
    // P = Processing
    public void move(PApplet p){
         this.x += this.vx;

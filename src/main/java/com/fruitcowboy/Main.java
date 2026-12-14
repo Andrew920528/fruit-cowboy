@@ -1,5 +1,7 @@
 package com.fruitcowboy;
 
+import java.util.ArrayList;
+
 import com.fruitcowboy.fruits.NormalFruit;
 
 import processing.core.PApplet;
@@ -11,6 +13,9 @@ public class Main extends PApplet {
     float y;
     float vy;
     private NormalFruit f1, f2, f3;
+
+    ArrayList<NormalFruit> fruits;
+
     @Override
     public void settings() {
         size(800, 600);
@@ -24,12 +29,12 @@ public class Main extends PApplet {
         vy = 15;
         // gameManager = new GameManager();
         // gameManager.setup(this);
+        fruits = new ArrayList<>();
         f1 = new NormalFruit(200, 300, 0, 0, 0f, "data/fruits/kiwi.png", 45);
         f2 = new NormalFruit(600, 400, -4, 25, 0.9f, "data/fruits/coconut.png", 51);
         f3 = new NormalFruit(100, 200, 2, 5, 0.3f, "data/fruits/GreenApple.png", 45);
     }
 
-    private boolean isclicked = false;
 
     @Override
     public void draw() {
@@ -43,7 +48,7 @@ public class Main extends PApplet {
         //If you do click inside it should disappear
         //create a variable to do so
 
-        if (isclicked == false){
+        if (f1.getIsDead() == false){
             f1.move(this);
         }
 
@@ -63,7 +68,7 @@ public class Main extends PApplet {
 
         if (f1.getRadius() >= d){
             System.out.println("Clicked inside");
-            isclicked = true;
+            f1.setIsDead(true);
         } else{
             System.out.println("Clicked outside");
         }
