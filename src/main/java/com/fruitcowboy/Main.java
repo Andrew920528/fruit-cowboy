@@ -4,6 +4,7 @@ import processing.core.PApplet;
 
 import java.util.ArrayList;
 
+import com.fruitcowboy.fruits.Bomb;
 import com.fruitcowboy.fruits.NormalFruit;
 
 public class Main extends PApplet {
@@ -11,6 +12,8 @@ public class Main extends PApplet {
     private GameManager gameManager;
     private float x, y, vx, vy, initvy;
     ArrayList<NormalFruit> fruits;
+    private Bomb bomb;
+    private Bomb da_SECOND_bomb;
 
     @Override
     public void settings() {
@@ -35,6 +38,8 @@ public class Main extends PApplet {
         fruits.add(new NormalFruit(700, 400, 7, 21, 0.41f, 110, "data/fruits/fruit2.jpg"));
         fruits.add(new NormalFruit(600, 401, 2, 16, 0.397f, 75, "data/fruits/fruit3.png"));
         fruits.add(new NormalFruit(800, 401, 2, 19, 0.429f, 102, "data/fruits/fruit4.jpg"));
+        bomb = new Bomb(350, 401, 4, 20, 0.393f, 82);
+        da_SECOND_bomb = new Bomb(150, 401, 6, 17, 0.403f, 152);
     }
 
     @Override
@@ -56,6 +61,8 @@ public class Main extends PApplet {
                 fruits.get(i).move(this);
             }
         }
+        bomb.move(this);
+        da_SECOND_bomb.move(this);
     }
 
     @Override
